@@ -26,26 +26,32 @@ def geocode_one(addr):
         return None, None
     
 if __name__ == "__main__":
-    addresses = ["天府广场", "锦里", "宽窄巷子", "春熙路", "武侯祠", "杜甫草堂", "成都博物馆", "成都东站", "双流国际机场", "人民公园","12345"]
+    addresses = []
+    with open("eval/gold_to_check.txt", mode="r", encoding="utf-8") as f:
+        for line in f:
+            addresses.append(line.strip())
 
     success_count = 0
+    print(f"--- 开始批量查询 {len(addresses)} 个地址 ---")
 
-    print("--- 开始批量查询 ---")
-
-    with open("data/geocode_results.csv", mode='w', newline='', encoding='utf-8') as f_csv,\
-            open("error.log", mode='w', encoding='utf-8') as f_log:
-
+    with open("eval/geo_eval.csv", mode='w', newline='', encoding='utf-8') as f_csv, \
+         open("error.log", mode='w', encoding='utf-8') as f_log:
+         
         writer = csv.writer(f_csv)
-        writer.writerow(["地名", "经度", "纬度","crs"])
-    
-        for addr in addresses:
-            lng, lat = geocode_one(addr)
+        writer.writerow(["地名", "经度", "纬度", "crs"])
 
+        for index, addr in enumerate(addresses):
+            lng, lat = geocode_one(addr)
+            
             if lng and lat:
-                writer.writerow([addr, lng, lat,"GCJ-02"])
+                writer.writerow([addr, lng, lat, "GCJ-02"])
                 success_count += 1
             else:
-                f_log.write(f"地名：{addr} | 状态：查询失败\n")
+                f_log.write(f"地名: {addr} | 状态: 查询失败\n")
+                
+            # 打印进度，让你看到它没卡死
+            if (index + 1) % 20 == 0:
+                print(f"已处理 {index + 1} 条...")
 
             time.sleep(0.3) 
 

@@ -8,6 +8,6 @@ with open(file_path, mode='r',encoding='utf-8') as f:
     spot_count = 0
     for row in rows:
         if row['类别'] == '景点':
-            print(f"发现景点:{row['名称']},坐标:{row['lng']},{row['lat']}")
+            print(f"发现景点:{row['地名']},坐标:{row['lng']},{row['lat']}")
             spot_count += 1
     print(f"\n景点类总数：{spot_count}")
