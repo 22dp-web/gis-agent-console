@@ -36,13 +36,13 @@ if __name__ == "__main__":
             open("error.log", mode='w', encoding='utf-8') as f_log:
 
         writer = csv.writer(f_csv)
-        writer.writerow(["地名", "经度", "纬度"])
+        writer.writerow(["地名", "经度", "纬度","crs"])
     
         for addr in addresses:
             lng, lat = geocode_one(addr)
 
             if lng and lat:
-                writer.writerow([addr, lng, lat])
+                writer.writerow([addr, lng, lat,"GCJ-02"])
                 success_count += 1
             else:
                 f_log.write(f"地名：{addr} | 状态：查询失败\n")
