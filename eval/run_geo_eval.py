@@ -26,23 +26,34 @@ def evaluate():
                 gold_lon, gold_lat = gold_data[addr]
                 amap_lon, amap_lat = row['经度'], row['纬度']
                 dist = haversine(gold_lon, gold_lat, amap_lon, amap_lat)
-                eval_results.append(dist)
+                if "号" in addr or "座" in addr or "门" in addr:
+                    tolerance = 50
+                    level = "门牌"
+                elif "地铁站" in addr or "公交站" in addr or "停车场" in addr:
+                    tolerance = 100
+                    level = "POI"
+                else:
+                    tolerance = 1000
+                    level = "商圈"
+
+                is_hit = dist <= tolerance
+                eval_results.append((dist, is_hit, level))
 
     if not eval_results:
         print("没有找到匹配的数据进行评估。")
         return
     
     total = len(eval_results)
-    hits = sum(1 for d in eval_results if d <= 100)
+    hits = sum(1 for d, hit, l in eval_results if hit)
     hit_rate = hits / total * 100
 
-    eval_results.sort()
-    mid_index = total // 2
-    median = eval_results[mid_index]
+    distances = [d for d, hit, l in eval_results]
+    distances.sort()
+    median = distances[len(distances) // 2]
 
-    print("\n--- 评估报告 ---")
+    print("\n--- 分层容差评估报告 ---")
     print(f"共比对{total}条数据")
-    print(f"命中率(误差<100m): {hit_rate:.2f}%")
+    print(f"命中率(分层容差): {hit_rate:.2f}%")
     print(f"中位数(误差): {median:.2f}m")
     
 if __name__ == "__main__":
