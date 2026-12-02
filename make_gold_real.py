@@ -24,4 +24,4 @@ with open('eval/gold_to_check.txt', mode='w', encoding='utf-8', newline='') as f
     for addr in addresses:
         f.write(addr + '\n')
 
-print("√ 生成完毕！请去 eval/gold_to_check.txt 里查看这 200 条待核对地址。")
+print("✅ 生成完毕！请去 eval/gold_to_check.txt 里查看这 200 条待核对地址。")

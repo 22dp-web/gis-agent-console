@@ -16,13 +16,13 @@ def geocode_one(addr):
         if data['status'] == '1' and len(data['geocodes']) > 0:
             location = data['geocodes'][0]['location']
             lng, lat = location.split(',')
-            print(f"√ 成功: {addr} => 经纬度: {lng}, {lat}")
+            print(f"✅ 成功: {addr} => 经纬度: {lng}, {lat}")
             return lng, lat
         else:
             raise Exception(f"查询无结果，高德提示:{data.get('info', '未知')}")
 
     except Exception as e:
-        print(f"× 失败: {addr} -> 错误: {e}")
+        print(f"❌ 失败: {addr} -> 错误: {e}")
         return None, None
     
 if __name__ == "__main__":
