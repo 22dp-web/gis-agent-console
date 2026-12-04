@@ -55,6 +55,7 @@ def evaluate():
     print(f"共比对{total}条数据")
     print(f"命中率(分层容差): {hit_rate:.2f}%")
     print(f"中位数(误差): {median:.2f}m")
+    print("[脚本自检结果，不可引用]")
     
 if __name__ == "__main__":
     evaluate()

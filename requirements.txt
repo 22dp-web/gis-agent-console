@@ -1,0 +1,22 @@
+# gis-agent-console 依赖清单
+# 环境：Windows + Miniforge3 + Python 3.11
+# 安装：pip install -r requirements.txt
+# 完整快照（含全部传递依赖）见 requirements-full.txt
+
+# ---- 空间数据处理 ----
+geopandas==1.2.1
+pyogrio==0.13.0          # 间接依赖：gpd.read_file(engine="pyogrio")，不 import 但必须装
+pyarrow==26.0.1          # 间接依赖：GeoDataFrame.to_parquet()，不 import 但必须装
+
+# ---- 数据引擎 ----
+duckdb==2.0.1
+
+# ---- 可视化 ----
+matplotlib==3.11.2
+
+# ---- 网络与配置 ----
+requests==2.34.2
+python-dotenv==1.2.4
+
+# ---- 开发依赖 ----
+pytest==9.2.0

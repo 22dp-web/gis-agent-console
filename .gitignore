@@ -1,1 +1,41 @@
+# ---- 密钥 ----
 .env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+
+# ---- 测试与类型检查缓存 ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- 虚拟环境（本项目用 conda，环境在仓库外，这一条是给别人的保险）----
+.venv/
+venv/
+env/
+
+# ---- 依赖快照（pip freeze 的机器产物，每次重装都变）----
+requirements-full.txt
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本项目产出（按需开启）----
+# data/chengdu.parquet      # 可由 geojson 重新生成；现在留着方便别人直接跑
+# eval/geo_eval.csv         # 高德跑批输出；数据量小，留着做历史记录
